@@ -5,19 +5,19 @@
  * API 키는 Netlify 환경 변수에 안전하게 저장됩니다.
  */
 
-const fetch = require('node-fetch');
+// Node.js 18+에서는 fetch가 내장되어 있어서 import 불필요
 
 // YouTube API 설정
 const YOUTUBE_API_BASE = 'https://www.googleapis.com/youtube/v3';
 
 // 채널 ID 매핑
 const CHANNEL_IDS = {
-  'sudden-attack': 'UCiXXQDvUTgHobyblog0q2g',           // 서든어택 KR
-  'sudden-attack-gl': 'UCBVZy9H6KW8uvvGHLfj4Prg',       // 서든어택 GL (Zero Point)
-  'cs-online': 'UCuDl44s5KIbGKzMvqbR_h-Q',              // CS온라인
-  'paradise-kr': 'UCzE8wn9QCApCbFl74OKeaWg',            // 낙원 KR
-  'paradise-gl': 'UCPIWGmrpu_gzcwfIQa1A6Ag',            // 낙원 GL
-  'the-finals': 'UC_FJvZEVmlV0LdBuwEISLFw'              // THE FINALS
+  'sudden-attack': 'UCMJhnmKJ6xwRIFL1ZFb9QrA',           // 서든어택 KR
+  'sudden-attack-gl': 'UCqzFV2VdYLfPbOfuNHg6iYg',       // 서든어택 GL (Zero Point)
+  'cs-online': 'UC-30TGwUNZ3CnjTkZKr0RvA',              // CS온라인
+  'paradise-kr': 'UCioMGlKEUBiMa445Cw3S_dg',            // 낙원 KR
+  'paradise-gl': 'UC_yhmCtqe5ZAaJVrCiJOq8A',            // 낙원 GL
+  'the-finals': 'UCCYOO_eGn3xMSujJ8SF762w'              // THE FINALS
 };
 
 /**

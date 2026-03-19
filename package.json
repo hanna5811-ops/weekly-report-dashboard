@@ -1,0 +1,16 @@
+{
+  "name": "weekly-report-dashboard",
+  "version": "4.0.0",
+  "description": "YouTube 채널 주간 성과 대시보드 with API auto-sync",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hanna5811-ops/weekly-report-dashboard.git"
+  },
+  "author": "hanna5811-ops",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
