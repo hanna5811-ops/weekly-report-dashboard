@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="게임 콘텐츠 주간 성과 보고 대시보드">
+    <title>Weekly Report - 게임 콘텐츠 대시보드</title>
+
+    <!-- Favicon (prevents 404 error) -->
+    <link rel="icon" href="data:,">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background Grid Effect -->
+    <div class="grid-background"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="logo">
+                        <span class="logo-icon">📊</span>
+                        <span class="logo-text">WEEKLY REPORT</span>
+                    </h1>
+                    <p class="date-range">2026년 3월 7일 ~ 3월 13일</p>
+                </div>
+                <div class="header-highlight">
+                    <span class="highlight-badge">🚀 This Week's Highlight</span>
+                    <p class="highlight-text">낙원 GL 시청시간 <span class="highlight-up">+54.0%</span> 폭발적 성장!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar" id="navBar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#overview" class="nav-link active">📈 전체 요약</a></li>
+                <li><a href="#sudden-attack-section" class="nav-link" data-game="sudden-attack">🎮 서든어택</a></li>
+                <li><a href="#cs-online-section" class="nav-link" data-game="cs-online">🔫 CS온라인</a></li>
+                <li><a href="#paradise" class="nav-link" data-game="paradise">🌴 낙원</a></li>
+                <li><a href="#the-finals-section" class="nav-link" data-game="the-finals">🏆 THE FINALS</a></li>
+                <li><button id="autoRefreshBtn" class="nav-link refresh-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; cursor: pointer; color: white; font-weight: 600;">🔄 자동 갱신</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 자동 갱신 모달 -->
+    <div id="refreshModal" class="refresh-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📅 YouTube 데이터 자동 갱신</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px; color: #8b949e;">YouTube API를 통해 실시간 데이터를 가져옵니다.</p>
+                
+                <div class="date-input-group">
+                    <div class="input-field">
+                        <label for="startDate">시작 날짜</label>
+                        <input type="date" id="startDate" class="date-input">
+                    </div>
+                    <div class="input-field">
+                        <label for="endDate">종료 날짜</label>
+                        <input type="date" id="endDate" class="date-input">
+                    </div>
+                </div>
+                
+                <div class="quick-buttons" style="margin: 20px 0;">
+                    <button class="quick-btn" onclick="setQuickDates('week')">📅 최근 1주</button>
+                    <button class="quick-btn" onclick="setQuickDates('month')">📅 최근 1개월</button>
+                </div>
+                
+                <button id="fetchDataBtn" class="fetch-btn">
+                    🚀 데이터 가져오기
+                </button>
+                
+                <div class="api-info" style="margin-top: 20px; padding: 15px; background: rgba(88, 166, 255, 0.1); border-radius: 8px; font-size: 14px; color: #8b949e;">
+                    <p style="margin: 0;"><strong>ℹ️ 참고:</strong> YouTube API 무료 할당량을 사용합니다. 하루 최대 10,000 단위까지 무료입니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Overview Section -->
+            <section id="overview" class="overview-section">
+                <h2 class="section-title">📊 AI 분석 요약</h2>
+                
+                <div class="ai-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">주간 핵심 인사이트</h3>
+                        <ul class="insight-list">
+                            <li>📉 <strong>서든어택 KR</strong>: 조회수 <span class="highlight-down">-12.2%</span> 감소, 시청시간은 <span class="highlight-up">+5.9%</span> 증가로 콘텐츠 몰입도 상승</li>
+                            <li>📉 <strong>낙원 KR</strong>: 조회수 <span class="highlight-down">-29.4%</span> 감소, 시청시간 <span class="highlight-down">-37.9%</span> 하락 (전주 급등의 반동)</li>
+                            <li>🚀 <strong>낙원 GL</strong>: 조회수 <span class="highlight-up">+41.3%</span>, 시청시간 <span class="highlight-up">+54.0%</span> 폭발적 성장! 구독자도 <span class="highlight-up">+14.0%</span> 급증</li>
+                            <li>📊 <strong>CS온라인</strong>: 조회수 <span class="highlight-down">-27.3%</span> 감소, 안정화 국면</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Section: 서든어택 -->
+            <section id="sudden-attack-section" class="game-section" data-game="sudden-attack">
+                <div class="section-header">
+                    <h2 class="section-title">🎮 서든어택 (Sudden Attack)</h2>
+                </div>
+
+                <!-- KR Channel -->
+                <div class="subsection-header">
+                    <h3 class="subsection-title">🇰🇷 KR (Sudden Attack Official)</h3>
+                    <a href="https://www.youtube.com/@SuddenAttack_Official" target="_blank" class="channel-link">채널 바로가기 →</a>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-info">
+                            <span class="metric-label">구독자</span>
+                            <span class="metric-value">199,821</span>
+                            <span class="metric-change down">▼ 1 (-0.00%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">👁️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">주간 총 조회수</span>
+                            <span class="metric-value">80,788</span>
+                            <span class="metric-change down">▼ 11,259 (-12.2%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">총 시청시간</span>
+                            <span class="metric-value">983 시간</span>
+                            <span class="metric-change up">▲ 55 (+5.9%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                <div class="content-grid" id="content-sudden-attack"></div>
+
+                <button class="historical-toggle" data-game="sudden-attack">📊 역대 성과 보기</button>
+                <div class="historical-content" id="historical-sudden-attack">
+                    <canvas id="chart-sudden-attack"></canvas>
+                    <table class="historical-table">
+                        <thead>
+                            <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>이번 주</td><td>1,234,500</td><td>8,900h</td><td>485,200</td></tr>
+                            <tr><td>지난 주</td><td>1,000,400</td><td>7,200h</td><td>484,350</td></tr>
+                            <tr><td>2주 전</td><td>987,600</td><td>7,100h</td><td>483,900</td></tr>
+                            <tr><td>3주 전</td><td>923,400</td><td>6,800h</td><td>483,120</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- GL Channel -->
+                <div class="channel-subsection" id="sudden-attack-gl-section">
+                    <div class="subsection-header" style="margin-top: 3rem;">
+                        <h3 class="subsection-title">🌏 GL (Sudden Attack Zero Point Official)</h3>
+                        <a href="https://www.youtube.com/@Sudden_Attack_Zero_Point" target="_blank" class="channel-link">채널 바로가기 →</a>
+                    </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-info">
+                            <span class="metric-label">구독자</span>
+                            <span class="metric-value">3,937</span>
+                            <span class="metric-change down">▼ 1 (-0.03%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">👁️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">주간 총 조회수</span>
+                            <span class="metric-value">3,554</span>
+                            <span class="metric-change down">▼ 929 (-20.7%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">총 시청시간</span>
+                            <span class="metric-value">45 시간</span>
+                            <span class="metric-change down">▼ 19 (-29.7%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                <div class="content-grid" id="content-sudden-attack-gl"></div>
+
+                <button class="historical-toggle" data-game="sudden-attack-gl">📊 역대 성과 보기</button>
+                <div class="historical-content" id="historical-sudden-attack-gl">
+                    <canvas id="chart-sudden-attack-gl"></canvas>
+                    <table class="historical-table">
+                        <thead>
+                            <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                </div> <!-- #sudden-attack-gl-section 닫기 -->
+            </section>
+
+            <!-- Game Section: CS온라인 -->
+            <section id="cs-online-section" class="game-section" data-game="cs-online">
+                <div class="section-header">
+                    <h2 class="section-title">🔫 카운터 스트라이크 온라인 (CS Online)</h2>
+                    <a href="https://www.youtube.com/@csonexonkorea" target="_blank" class="channel-link">채널 바로가기 →</a>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-info">
+                            <span class="metric-label">구독자</span>
+                            <span class="metric-value">312,800</span>
+                            <span class="metric-change up">▲ 350 (+0.11%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">👁️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">주간 총 조회수</span>
+                            <span class="metric-value">876,200</span>
+                            <span class="metric-change down">▼ 47,200 (-5.1%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">총 시청시간</span>
+                            <span class="metric-value">6,300 시간</span>
+                            <span class="metric-change down">▼ 300 (-4.5%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                <div class="content-grid" id="content-cs-online"></div>
+
+                <button class="historical-toggle" data-game="cs-online">📊 역대 성과 보기</button>
+                <div class="historical-content" id="historical-cs-online">
+                    <canvas id="chart-cs-online"></canvas>
+                    <table class="historical-table">
+                        <thead>
+                            <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>이번 주</td><td>876,300</td><td>22,200</td><td>2,676</td><td>312,800</td></tr>
+                            <tr><td>지난 주</td><td>924,300</td><td>23,400</td><td>2,380</td><td>312,370</td></tr>
+                            <tr><td>2주 전</td><td>898,700</td><td>22,800</td><td>2,290</td><td>311,940</td></tr>
+                            <tr><td>3주 전</td><td>912,400</td><td>23,100</td><td>2,340</td><td>311,520</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Game Section: 낙원 (NAKWON) -->
+            <section id="paradise" class="game-section" data-game="paradise">
+                <div class="section-header">
+                    <h2 class="section-title">🌴 낙원: 라스트 파라다이스 (NAKWON: Last Paradise)</h2>
+                </div>
+
+                <div class="channel-subsection" id="paradise-kr-section">
+                    <div class="subsection-header">
+                        <h3 class="channel-title">🇰🇷 한국 (KR) 채널</h3>
+                        <a href="https://www.youtube.com/@NAKWONLASTPARADISE" target="_blank" class="channel-link">채널 바로가기 →</a>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">👥</div>
+                            <div class="metric-info">
+                                <span class="metric-label">구독자</span>
+                                <span class="metric-value">2,670</span>
+                                <span class="metric-change up">▲ 163 (+6.5%)</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">👁️</div>
+                            <div class="metric-info">
+                                <span class="metric-label">주간 총 조회수</span>
+                                <span class="metric-value">42,736</span>
+                                <span class="metric-change down">▼ 17,795 (-29.4%)</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">⏱️</div>
+                            <div class="metric-info">
+                                <span class="metric-label">총 시청시간</span>
+                                <span class="metric-value">656 시간</span>
+                                <span class="metric-change down">▼ 400 (-37.9%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                    <div class="content-grid" id="content-paradise-kr"></div>
+
+                    <button class="historical-toggle" data-game="paradise-kr">📊 역대 성과 보기</button>
+                    <div class="historical-content" id="historical-paradise-kr">
+                        <canvas id="chart-paradise-kr"></canvas>
+                        <table class="historical-table">
+                            <thead>
+                                <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>이번 주</td><td>543,200</td><td>38,000</td><td>5,062</td><td>128,400</td></tr>
+                                <tr><td>지난 주</td><td>384,500</td><td>26,800</td><td>3,240</td><td>126,300</td></tr>
+                                <tr><td>2주 전</td><td>298,700</td><td>19,400</td><td>2,189</td><td>123,890</td></tr>
+                                <tr><td>3주 전</td><td>267,300</td><td>17,200</td><td>1,876</td><td>121,450</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="channel-divider">◆</div>
+
+                <div class="channel-subsection" id="paradise-gl-section">
+                    <div class="subsection-header">
+                        <h3 class="channel-title">🌍 글로벌 (GL) 채널</h3>
+                        <a href="https://www.youtube.com/@NAKWONLASTPARADISEOfficial" target="_blank" class="channel-link">채널 바로가기 →</a>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">👥</div>
+                            <div class="metric-info">
+                                <span class="metric-label">구독자</span>
+                                <span class="metric-value">2,283</span>
+                                <span class="metric-change up">▲ 281 (+14.0%)</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">👁️</div>
+                            <div class="metric-info">
+                                <span class="metric-label">주간 총 조회수</span>
+                                <span class="metric-value">37,795</span>
+                                <span class="metric-change up">▲ 11,046 (+41.3%)</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">⏱️</div>
+                            <div class="metric-info">
+                                <span class="metric-label">총 시청시간</span>
+                                <span class="metric-value">656 시간</span>
+                                <span class="metric-change up">▲ 230 (+54.0%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                    <div class="content-grid" id="content-paradise-gl"></div>
+
+                    <button class="historical-toggle" data-game="paradise-gl">📊 역대 성과 보기</button>
+                    <div class="historical-content" id="historical-paradise-gl">
+                        <canvas id="chart-paradise-gl"></canvas>
+                        <table class="historical-table">
+                            <thead>
+                                <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>이번 주</td><td>324,800</td><td>18,600</td><td>2,352</td><td>85,200</td></tr>
+                                <tr><td>지난 주</td><td>235,300</td><td>13,400</td><td>1,650</td><td>83,700</td></tr>
+                                <tr><td>2주 전</td><td>198,600</td><td>11,200</td><td>1,340</td><td>81,450</td></tr>
+                                <tr><td>3주 전</td><td>187,400</td><td>10,600</td><td>1,210</td><td>79,890</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Section: THE FINALS -->
+            <section id="the-finals-section" class="game-section" data-game="the-finals">
+                <div class="section-header">
+                    <h2 class="section-title">🏆 THE FINALS</h2>
+                    <a href="https://www.youtube.com/@%EB%8D%94%ED%8C%8C%EC%9D%B4%EB%84%90%EC%8A%A4" target="_blank" class="channel-link">채널 바로가기 →</a>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-info">
+                            <span class="metric-label">구독자</span>
+                            <span class="metric-value">234,900</span>
+                            <span class="metric-change up">▲ 1,200 (+0.51%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">👁️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">주간 총 조회수</span>
+                            <span class="metric-value">678,300</span>
+                            <span class="metric-change up">▲ 33,100 (+5.1%)</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-info">
+                            <span class="metric-label">총 시청시간</span>
+                            <span class="metric-value">4,870 시간</span>
+                            <span class="metric-change up">▲ 240 (+5.2%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">📹 주간 콘텐츠</h3>
+                <div class="content-grid" id="content-the-finals"></div>
+
+                <button class="historical-toggle" data-game="the-finals">📊 역대 성과 보기</button>
+                <div class="historical-content" id="historical-the-finals">
+                    <canvas id="chart-the-finals"></canvas>
+                    <table class="historical-table">
+                        <thead>
+                            <tr><th>주차</th><th>조회수</th><th>시청시간</th><th>구독자</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>이번 주</td><td>987,400</td><td>33,600</td><td>4,350</td><td>234,600</td></tr>
+                            <tr><td>지난 주</td><td>875,200</td><td>30,200</td><td>3,760</td><td>233,400</td></tr>
+                            <tr><td>2주 전</td><td>845,600</td><td>29,100</td><td>3,540</td><td>232,180</td></tr>
+                            <tr><td>3주 전</td><td>823,900</td><td>28,400</td><td>3,420</td><td>230,950</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>리포트 생성일: 2026년 3월 17일 09:00 KST</p>
+            <p>💡 데이터는 js/data.js에서 직접 입력 / 엑셀 데이터 복사 가능</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/youtube-api.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- 모달 스크립트 -->
+    <script>
+        // 모달 열기/닫기
+        document.getElementById('autoRefreshBtn').addEventListener('click', () => {
+            document.getElementById('refreshModal').style.display = 'flex';
+            // 기본 날짜 설정 (최근 1주)
+            setQuickDates('week');
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('refreshModal').style.display = 'none';
+        });
+        
+        // 모달 외부 클릭 시 닫기
+        document.getElementById('refreshModal').addEventListener('click', (e) => {
+            if (e.target.id === 'refreshModal') {
+                document.getElementById('refreshModal').style.display = 'none';
+            }
+        });
+        
+        // 빠른 날짜 설정
+        function setQuickDates(type) {
+            const endDate = new Date();
+            const startDate = new Date();
+            
+            if (type === 'week') {
+                startDate.setDate(endDate.getDate() - 7);
+            } else if (type === 'month') {
+                startDate.setMonth(endDate.getMonth() - 1);
+            }
+            
+            document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+            document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+        }
+        
+        // 데이터 가져오기 버튼
+        document.getElementById('fetchDataBtn').addEventListener('click', async () => {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (!startDate || !endDate) {
+                alert('날짜를 선택해주세요!');
+                return;
+            }
+            
+            // 모달 닫기
+            document.getElementById('refreshModal').style.display = 'none';
+            
+            // 데이터 갱신
+            await window.refreshDashboard(startDate, endDate);
+        });
+    </script>
+</body>
+</html>
